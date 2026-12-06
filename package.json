@@ -1,0 +1,53 @@
+{
+    "name": "@watchero/sdk",
+    "version": "0.0.1",
+    "description": "Watchero SDK \u2014 type-safe Node.js & browser client for the Watchero screenshot and comparison API",
+    "author": {
+        "name": "Aleksandr Guidrevitch",
+        "email": "aguidrevitch@gmail.com",
+        "url": "https://watchero.io"
+    },
+    "license": "MIT",
+    "type": "module",
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
+    "scripts": {
+        "build": "rm -rf dist/ && tsc --project tsconfig.build.json",
+        "test": "node --test \"tests/**/*.test.mts\"",
+        "prepack": "npm run build",
+        "release": "npm publish"
+    },
+    "main": "dist/index.mjs",
+    "types": "dist/index.d.mts",
+    "files": [
+        "dist/**/*"
+    ],
+    "keywords": [
+        "watchero",
+        "screenshot",
+        "visual-regression",
+        "api",
+        "sdk",
+        "visual-testing",
+        "comparison"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/watchero-io/watchero-sdk.git"
+    },
+    "homepage": "https://watchero.io",
+    "bugs": {
+        "url": "https://github.com/watchero-io/watchero-sdk/issues"
+    }
+}

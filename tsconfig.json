@@ -1,0 +1,30 @@
+{
+    "compilerOptions": {
+        // node 24 runs the .mts sources as they are (type stripping): imports name
+        // the .mts file, tsc rewrites them to .mjs in dist, and only erasable
+        // syntax is allowed (no enums, namespaces, parameter properties)
+        "rewriteRelativeImportExtensions": true,
+        "erasableSyntaxOnly": true,
+        // type-only imports must say so: node strips `import type`, nothing else
+        "verbatimModuleSyntax": true,
+        "allowJs": true,
+        "checkJs": false,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "forceConsistentCasingInFileNames": true,
+        "moduleResolution": "NodeNext",
+        "module": "NodeNext",
+        "declaration": true,
+        "declarationMap": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "es2022",
+        "outDir": "dist",
+        "isolatedModules": true,
+        "sourceMap": true
+    },
+    "exclude": [
+        "dist/"
+    ]
+}
