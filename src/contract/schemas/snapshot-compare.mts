@@ -4,13 +4,14 @@
  */
 import { z } from "zod";
 import { ViewportSchema } from "./viewport.mts";
+import { CommonSchemas } from "./common.mts";
 
 const Request = z.object({
     baseline: z.string().cuid(),
     target: z.string().cuid(),
     timeout: z.coerce.number().int().min(0).default(30000),
     /** Include the per-element shift list in each detail. Off by default. */
-    shifted: z.coerce.boolean().default(false),
+    shifted: CommonSchemas.QueryBoolean.default(false),
 });
 
 const DetailScreenshots = z.object({

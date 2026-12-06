@@ -84,8 +84,8 @@ const ListRequest = z.object({
     order: z.enum(["asc", "desc"]).optional(),
     $select: z.string().optional(),
     select: z.string().optional(),
-    $count: z.coerce.boolean().optional(),
-    count: z.coerce.boolean().optional(),
+    $count: CommonSchemas.QueryBoolean.optional(),
+    count: CommonSchemas.QueryBoolean.optional(),
 });
 
 const ListResponse = z.object({

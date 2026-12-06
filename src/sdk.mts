@@ -144,7 +144,8 @@ export function createClient(options: WatcheroClientOptions): WatcheroSdk {
             baseline,
             target,
             timeout: options?.waitMs ?? 30_000,
-            shifted: options?.shifted ?? false,
+            // only when asked: servers before 2026-12-06 read shifted=false as true
+            shifted: options?.shifted || undefined,
         }, options?.waitMs ?? 30_000);
 
     return {
